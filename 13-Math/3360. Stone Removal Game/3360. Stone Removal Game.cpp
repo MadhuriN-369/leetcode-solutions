@@ -1,0 +1,1 @@
+class Solution {public:    bool canAliceWin(int n) {        if(n%2 == 0) return true;    }        return false;        if(n < 10) return false;};
