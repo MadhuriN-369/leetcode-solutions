@@ -10,13 +10,20 @@
 10 */
 11class Solution {
 12public:
-13    ListNode* reverse(ListNode* head, ListNode* prev){
-14        if(head == nullptr) return prev;
-15        ListNode* temp = head, *next = head->next;
-16        temp->next = prev;
-17        return reverse(next, temp);
-18    }
-19    ListNode* reverseList(ListNode* head) {
-20        return reverse(head, nullptr);
-21    }
-22};
+13    ListNode* reverseList(ListNode* head) {
+14        vector<int>arr;
+15        ListNode*temp = head;
+16        while(temp != nullptr){
+17            arr.push_back(temp->val);
+18            temp = temp->next;
+19        }
+20        reverse(arr.begin(), arr.end());
+21        temp = head;
+22        int k = 0;
+23        while(temp != nullptr){
+24            temp->val = arr[k++];
+25            temp = temp->next;
+26        }
+27        return head;
+28    }
+29};
