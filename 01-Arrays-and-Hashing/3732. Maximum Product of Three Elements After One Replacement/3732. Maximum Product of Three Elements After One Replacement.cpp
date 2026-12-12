@@ -2,11 +2,17 @@
 2public:
 3    long long maxProduct(vector<int>& nums) {
 4        int n = nums.size();
-5        for(int i = 0; i < n; i++){
-6            nums[i] = abs(nums[i]);
-7        }
-8        sort(nums.begin(), nums.end());
-9        
-10        return 1e5*1LL*nums[n-1]*nums[n-2];
-11    }
-12};
+5        int maxi = INT_MIN, sec_maxi = INT_MIN;
+6        for(int i = 0; i < n; i++){
+7            int num = abs(nums[i]);
+8            if(num > maxi){
+9                sec_maxi = maxi;
+10                maxi = num;
+11            }
+12            else if(num > sec_maxi){
+13                sec_maxi = num;
+14            }
+15        }
+16        return 1e5*1LL*maxi*sec_maxi;
+17    }
+18};
