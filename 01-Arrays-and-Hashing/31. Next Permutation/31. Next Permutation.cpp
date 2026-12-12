@@ -19,6 +19,6 @@
 19                break;
 20            }
 21        }
-22        sort(nums.begin()+pivot+1, nums.end());
+22        reverse(nums.begin()+pivot+1, nums.end());
 23    }
 24};
