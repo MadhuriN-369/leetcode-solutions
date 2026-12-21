@@ -2,7 +2,7 @@
 2public:
 3    vector<vector<int>>ans;
 4    set<vector<int>>st;
-5    void solve(vector<int>&cur, vector<int>arr, int target){
+5    void solve(vector<int>&cur, vector<int>&arr, int target){
 6        if(target == 0) {
 7            vector<int>A(cur.begin(), cur.end());
 8            sort(A.begin(), A.end());
