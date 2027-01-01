@@ -12,23 +12,31 @@
 12class Solution {
 13public:
 14    vector<int> postorderTraversal(TreeNode* root) {
-15        if(root == nullptr) return {};
-16        stack<TreeNode*>st1;
-17        stack<int>st2;
-18        vector<int>post;
-19        
-20        st1.push(root);
-21        while(!st1.empty()){
-22            TreeNode*cur = st1.top();
-23            st1.pop();
-24            st2.push(cur->val);
-25            if(cur->left) st1.push(cur->left);
-26            if(cur->right) st1.push(cur->right);
-27        }
-28        while(!st2.empty()){
-29            post.push_back(st2.top());
-30            st2.pop();
-31        }
-32        return post;
-33    }
-34};
+15        vector<int>post;
+16        stack<TreeNode*>st;
+17        TreeNode* cur = root;
+18        while(cur != nullptr || !st.empty()){
+19            if(cur != nullptr){
+20                st.push(cur);
+21                cur = cur->left;
+22            }
+23            else{
+24                TreeNode* temp = st.top()->right;
+25                if(temp == nullptr){
+26                    temp = st.top();
+27                    st.pop();
+28                    post.push_back(temp->val);
+29                    while(!st.empty() && st.top()->right == temp){
+30                        temp = st.top();
+31                        st.pop();
+32                        post.push_back(temp->val);
+33                    }
+34                }
+35                else{
+36                    cur = temp;
+37                }
+38            }
+39        }
+40        return post;
+41    }
+42};
