@@ -11,22 +11,20 @@
 11 */
 12class Solution {
 13public:
-14    int depth(TreeNode* root){
+14    int height(TreeNode* root){
 15        if(root == nullptr) return 0;
-16        return 1+max(depth(root->left), depth(root->right));
-17    }
-18    bool isBalanced(TreeNode* root) {
-19        if(root == nullptr) return true;
-20        bool ans = true;
-21        queue<TreeNode*>q;
-22        q.push(root);
-23        while(!q.empty()){
-24            TreeNode*temp = q.front();
-25            q.pop();
-26            ans = ans && abs(depth(temp->left) - depth(temp->right)) <= 1;
-27            if(temp->left) q.push(temp->left);
-28            if(temp->right) q.push(temp->right);
-29        }
-30        return ans;
-31    }
-32};
+16
+17        int left = height(root->left);
+18        if(left == -1) return -1;
+19
+20        int right = height(root->right);
+21        if(right == -1) return -1;
+22
+23        if(abs(left-right) > 1) return -1;
+24
+25        return 1+max(left, right);
+26    }
+27    bool isBalanced(TreeNode* root) {
+28        return height(root) != -1;
+29    }
+30};
