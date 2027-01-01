@@ -11,26 +11,15 @@
 11 */
 12class Solution {
 13public:
-14    vector<int> inorderTraversal(TreeNode* root) {
-15
-16        if(root == NULL) return {};
-17        vector<int>inorder;
-18        stack<TreeNode*>st;
-19        TreeNode*cur = root;
-20
-21        while(true){
-22            if(cur != nullptr){
-23                st.push(cur);
-24                cur = cur->left;
-25            }
-26            else{
-27                if(st.empty()) break;
-28                cur = st.top();
-29                st.pop();
-30                inorder.push_back(cur->val);
-31                cur = cur->right;
-32            }
-33        }
-34        return inorder;
-35    }
-36};
+14    vector<int>in;
+15    void inorder(TreeNode* node){
+16        if(node == nullptr) return;
+17        inorder(node->left);
+18        in.push_back(node->val);
+19        inorder(node->right);
+20    }
+21    vector<int> inorderTraversal(TreeNode* root) {
+22        inorder(root);
+23        return in;
+24    }
+25};
