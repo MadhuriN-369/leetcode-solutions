@@ -11,12 +11,8 @@
 11 */
 12class Solution {
 13public:
-14    int depth(TreeNode* root){
+14    int maxDepth(TreeNode* root){
 15        if(root == nullptr) return 0;
-16        return 1 + max(depth(root->left), depth(root->right));
+16        return 1 + max(maxDepth(root->left), maxDepth(root->right));
 17    }
-18    int maxDepth(TreeNode* root) {
-19        if(root == nullptr) return 0;
-20        return depth(root);
-21    }
-22};
+18};
