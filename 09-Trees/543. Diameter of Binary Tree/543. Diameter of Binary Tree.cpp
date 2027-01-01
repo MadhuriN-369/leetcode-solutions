@@ -11,21 +11,17 @@
 11 */
 12class Solution {
 13public:
-14    int maxi = 0;
-15    int depth(TreeNode*root){
-16        if(root == nullptr) return 0;
-17        return 1+max(depth(root->left), depth(root->right));
-18    }
-19    void check(TreeNode* root){
-20        if(root == nullptr) return;
-21        int left = depth(root->left);
-22        int right = depth(root->right);
-23        if(root->left) check(root->left);
-24        if(root->right) check(root->right);
-25        maxi = max(maxi, left+right);
+14    int check(TreeNode* root, int& maxi){
+15        if(root == nullptr) return 0;
+16        int left = check(root->left, maxi);
+17        int right = check(root->right, maxi);
+18
+19        maxi = max(maxi, left+right);
+20        return 1 + max(left, right);
+21    }
+22    int diameterOfBinaryTree(TreeNode* root) {
+23        int maxi = 0;
+24        check(root, maxi);
+25        return maxi;
 26    }
-27    int diameterOfBinaryTree(TreeNode* root) {
-28        check(root);
-29        return maxi;
-30    }
-31};
+27};
